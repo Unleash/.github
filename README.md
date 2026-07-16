@@ -1,0 +1,29 @@
+# Unleash GitHub Workflows
+
+Shared GitHub workflow configuration for Unleash repositories.
+
+This repository is used to keep reusable workflow-related assets and branch-specific workflow support in one place.
+
+## Workflows
+
+### `.github/workflows/npm-release.yml`
+
+Reusable release workflow for publishing packages to npm and creating the matching GitHub release.
+
+The `v3-yarn-branch` branch supports Yarn-based release workflows for this file. Use this branch when a repository still needs the v3 Yarn release flow.
+
+### `.github/workflows/add-item-to-project.yml`
+
+Adds newly opened issues and pull requests to the Unleash GitHub project board. It can also be called from another workflow.
+
+## GitHub Templates
+
+- `.github/ISSUE_TEMPLATE/` - issue forms for bugs and feature requests.
+- `.github/pull_request_template.md` - shared pull request template.
+- `.github/stale.yml` - stale issue and pull request configuration.
+- `profile/README.md` - GitHub organization profile content.
+
+## Notes
+
+- Keep workflow changes small and easy to audit.
+- Prefer updating the relevant support branch when behavior differs between release flows.
