@@ -19,6 +19,10 @@ on:
         description: "Command to run before publishing"
         type: string
         default: "yarn install --frozen-lockfile"
+      npm-version:
+        description: "NPM version to install before publishing"
+        type: string
+        default: "11.18.0"
     secrets:
       UNLEASH_BOT_APP_ID:
         description: "The app ID for the Unleash bot"
@@ -57,8 +61,8 @@ jobs:
           node-version: 20
           registry-url: "https://registry.npmjs.org"
 
-      - name: Install latest npm version to support trusted publishing
-        run: npm install -g npm@latest
+      - name: Install npm version to support trusted publishing
+        run: npm install -g npm@${{ inputs.npm-version }}
 
       - name: Set version variable
         # prevent double v "vv1.2.3" tags, go to package directory
