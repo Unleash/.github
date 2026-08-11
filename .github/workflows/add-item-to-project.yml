@@ -2,12 +2,20 @@ name: Add new item to project board
 
 on:
   workflow_call:
+    secrets:
+      ADD_TO_PROJECT_PAT:
+        description: "PAT used to add the item to the org project board"
+        required: true
   issues:
     types:
       - opened
   pull_request_target:
     types:
       - opened
+
+# The project-board write uses the PAT above. The GITHUB_TOKEN that GitHub
+# automatically mints for every workflow run is not used at all — grant it nothing.
+permissions: {}
 
 jobs:
   add-to-project:
