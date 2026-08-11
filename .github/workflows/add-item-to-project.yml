@@ -13,8 +13,8 @@ on:
     types:
       - opened
 
-# The project-board write uses the PAT above; the workflow's own GITHUB_TOKEN
-# is not used at all, so grant it nothing.
+# The project-board write uses the PAT above. The GITHUB_TOKEN that GitHub
+# automatically mints for every workflow run is not used at all — grant it nothing.
 permissions: {}
 
 jobs:
