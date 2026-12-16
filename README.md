@@ -9,7 +9,8 @@ This repository is used to keep reusable workflow-related assets and branch-spec
 ### `.github/workflows/auto-assign-pr-author.yaml`
 
 Assigns human authors to their own pull requests from branches in the same repository.
-Forks and bots are skipped. The caller grants write access to pull requests.
+Forks, bots, and pull requests with existing assignees are skipped.
+The workflow uses the GitHub CLI with the caller's pull request write permission.
 
 ```yaml
 name: Auto Assign Author

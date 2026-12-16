@@ -11,7 +11,15 @@ jobs:
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.type == 'User'
+      github.event.pull_request.user.type == 'User' &&
+      github.event.pull_request.assignees[0] == null
     runs-on: ubuntu-latest
     steps:
-      - uses: toshimaru/auto-author-assign@415448809ea5ba0e171b251632720b009df3d8d6 # v3.1.1
+      - name: Assign the pull request author
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/assignees" \
+            --raw-field "assignees[]=$AUTHOR" --silent
