@@ -6,6 +6,27 @@ This repository is used to keep reusable workflow-related assets and branch-spec
 
 ## Workflows
 
+### `.github/workflows/auto-assign-pr-author.yaml`
+
+Assigns human authors to their own pull requests from branches in the same repository.
+Forks, bots, and pull requests with existing assignees are skipped.
+The workflow uses the GitHub CLI with the caller's pull request write permission.
+
+```yaml
+name: Auto Assign Author
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  assign-author:
+    uses: Unleash/.github/.github/workflows/auto-assign-pr-author.yaml@main
+```
+
 ### `.github/workflows/npm-release.yml`
 
 Reusable release workflow for publishing packages to npm and creating the matching GitHub release.
