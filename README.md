@@ -35,7 +35,24 @@ The `v3-yarn-branch` branch supports Yarn-based release workflows for this file.
 
 ### `.github/workflows/add-item-to-project.yml`
 
-Adds newly opened issues and pull requests to the Unleash GitHub project board. It can also be called from another workflow.
+Adds newly opened issues and pull requests to the Unleash GitHub project board.
+Pull requests from forks are skipped, because their runs get no secrets.
+The workflow uses the `ADD_TO_PROJECT_PAT` secret. Dependabot pull requests only get Dependabot secrets, so the organization also needs `ADD_TO_PROJECT_PAT` as a Dependabot secret.
+
+```yaml
+name: Add new item to project board
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+jobs:
+  add-to-project:
+    uses: Unleash/.github/.github/workflows/add-item-to-project.yml@main
+    secrets: inherit
+```
 
 ## GitHub Templates
 
